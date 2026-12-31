@@ -1,15 +1,9 @@
-import { executeTool } from "./services/toolExecutor.js";
+import assert from "node:assert/strict";
+import { noteTest, sample } from "./note-fixture.js";
+import { executeTool } from "../services/toolExecutor.js";
 
-console.log(
-    executeTool("createNote", {
-        title: "Docker Discussion",
-        content: "Discuss Docker with Raj",
-        person: "Raj",
-        date: null,
-        time: "5:00 PM"
-    })
-);
-
-console.log(executeTool("getAllNotes"));
-
-console.log(executeTool("unknownTool", {}));
+noteTest("tool-executor", async (owner, id) => {
+    assert.equal((await executeTool("createNote", { ...sample, title: "Second" }, owner)).success, true);
+    assert.equal((await executeTool("getAllNotes", {}, owner)).data.length, 2);
+    assert.equal((await executeTool("unknownTool", {}, owner)).success, false);
+});

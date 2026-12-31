@@ -1,18 +1,8 @@
-import { createNote } from "./tools/createNote.js";
-import { checkNoteExists } from "./tools/checkNoteExists.js";
+import assert from "node:assert/strict";
+import { noteTest, sample } from "./note-fixture.js";
+import { checkNoteExists } from "../tools/checkNoteExists.js";
 
-createNote({
-    title: "Docker Discussion",
-    content: "Meeting with Raj",
-    person: "Raj",
-    date: null,
-    time: "5:00 PM"
+noteTest("check-note", async (owner, id) => {
+    assert.equal((await checkNoteExists({ title: sample.title }, owner)).exists, true);
+    assert.equal((await checkNoteExists({ title: "Unknown Topic" }, owner)).exists, false);
 });
-
-console.log(
-    checkNoteExists({ title: "Docker Discussion" })
-);
-
-console.log(
-    checkNoteExists({ title: "Unknown Topic" })
-);

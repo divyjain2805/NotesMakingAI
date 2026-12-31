@@ -1,11 +1,7 @@
-import { createNote } from "./tools/createNote.js";
+import assert from "node:assert/strict";
+import { noteTest } from "./note-fixture.js";
 
-const result = createNote({
-    title: "Docker Discussion",
-    content: "Schedule a meeting with Raj",
-    person: "Raj",
-    date: null,
-    time: "5:00 PM"
+
+noteTest("create-note", async (owner, id) => {
+    assert.match(id, /^[a-f0-9]{24}$/i);
 });
-
-console.log(JSON.stringify(result, null, 2));

@@ -1,8 +1,10 @@
-import "dotenv/config";
-import { getToolDecision } from "./services/llm.js";
+import { test } from "node:test";
+import assert from "node:assert/strict";
 
-const result = await getToolDecision(
-    "Schedule a meeting with rajveer on class project"
-);
-
-console.log(JSON.stringify(result, null, 2));
+test("Groq selects a tool", { skip: process.env.RUN_GROQ_TEST !== "1" }, async () => {
+    const { getToolDecision } = await import("../services/llm.js");
+    const result = await getToolDecision([
+        { role: "user", content: "Schedule a meeting with Rajveer on class project" }
+    ]);
+    assert.ok(result);
+});
